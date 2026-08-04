@@ -11,7 +11,7 @@ class ProdutoController extends Controller
     public function index() {
         // Busca todos os produtos com suas respectivas unidades (Eager Loading)
         // e aplica paginação
-        $produtos = Produto::with('unidade')->paginate(5);
+        $produtos = Produto::with('unidade')->orderBy('id')->paginate(5);
 
         return view('app.produto', [
             'titulo' => 'Produtos',

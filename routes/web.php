@@ -20,9 +20,9 @@ Route::get('/sobre-nos', [SobreNosController::class, 'sobreNos'])->name('site.so
 Route::get('/contato', [ContatoController::class, 'contato'])->name('site.contato');
 Route::post('/contato', [ContatoController::class, 'salvar'])->name('site.contato.salvar');
 Route::get('/login/{erro?}', [LoginController::class, 'index'])->name('site.login');
-Route::post('/login', [LoginController::class, 'autenticar'])->name('site.login');
+Route::post('/login', [LoginController::class, 'autenticar'])->name('site.login.autenticar');
 Route::get('/registro', [RegistroController::class, 'index'])->name('site.registro');
-Route::post('/registro', [RegistroController::class, 'cadastro'])->name('site.registro');
+Route::post('/registro', [RegistroController::class, 'cadastro'])->name('site.registro.cadastro');
 Route::get('esqueceu-senha', [EsqueceuSenhaController::class, 'showLinkRequestForm'])->name('password.request');
 Route::post('esqueceu-senha', [EsqueceuSenhaController::class, 'sendResetLinkEmail'])->name('password.email');
 Route::get('redefinir-senha/{token}', [RecuperacaoController::class, 'showResetForm'])->name('password.reset');
@@ -51,10 +51,5 @@ Route::middleware('autenticacao:padrao,visitante')->prefix('/app')->group(functi
     Route::get('/produto/editar/{id}', [ProdutoController::class, 'editar'])->name('app.produto.editar');
     Route::put('/produto/editar/{id}', [ProdutoController::class, 'update'])->name('app.produto.update');
     Route::delete('/produto/excluir/{id}', [ProdutoController::class, 'excluir'])->name('app.produto.excluir');
-
-});
-
-Route::fallback(function() {
-    echo 'A rota não existe. <a href="'.route('site.index').'">Clique aqui para ir pra página inicial </a>';
 
 });

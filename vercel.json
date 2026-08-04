@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'sem npm no deploy: assets ja compilados no repo'",
+  "buildCommand": "echo 'sem build step: ver README-DEPLOY.md'",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.7.4",
+      "memory": 1024,
+      "maxDuration": 30,
+      "excludeFiles": "{node_modules/**,tests/**,vercel.json,.vercelignore,now.json,.nowignore,public/img/**,public/css/**,public/favicon.ico,public/robots.txt,public/.htaccess}"
+    }
+  },
+  "routes": [
+    { "src": "/(index\\.php|\\.htaccess|\\.env.*)", "dest": "/api/index.php" },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/api/index.php" }
+  ]
+}

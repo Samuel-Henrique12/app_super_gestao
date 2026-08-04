@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class ClienteController extends Controller
 {
     public function index() {
-        $clientes = Cliente::paginate(10);
+        $clientes = Cliente::orderBy('id')->paginate(10);
         return view ('app.cliente', ['titulo' => 'Clientes', 'clientes' => $clientes]);
     }
 

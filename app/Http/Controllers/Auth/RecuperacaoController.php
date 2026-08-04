@@ -9,5 +9,5 @@ class RecuperacaoController extends Controller
 {
     use ResetsPasswords;
 
-    protected $redirectTo = '/login';
+    protected $redirectTo = '/app/home';
 }

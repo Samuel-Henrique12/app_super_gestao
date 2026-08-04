@@ -3,25 +3,23 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\User;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request, $erro = null)
     {
+        $mensagem = '';
 
-        $erro = '';
-
-        if ($request->get('erro') == 1) {
-            $erro = 'Usuário e ou senha não existe';
+        if ($erro == 1) {
+            $mensagem = 'Usuário e ou senha não existe';
         }
 
-        if ($request->get('erro') == 2) {
-            $erro = 'Necessario realizar login pra ter acesso a página';
+        if ($erro == 2) {
+            $mensagem = 'Necessario realizar login pra ter acesso a página';
         }
 
-        return view('site.login', ['titulo' => 'Login', 'erro' => $erro]);
+        return view('site.login', ['titulo' => 'Login', 'erro' => $mensagem]);
     }
 
     public function autenticar(Request $request)
@@ -39,25 +37,29 @@ class LoginController extends Controller
 
         $request->validate($regras, $feedback);
 
-        $email = $request->get('usuario');
-        $password = $request->get('senha');
+        $credenciais = [
+            'email' => $request->get('usuario'),
+            'password' => $request->get('senha'),
+        ];
 
-        $usuario = User::where('email', $email)->first();
+        // Autenticacao pelo Guard Padrao do Laravel
+        if (Auth::attempt($credenciais, $request->boolean('remember'))) {
+            $request->session()->regenerate();
 
-        if ($usuario && Hash::check($password, $usuario->password)) {
-            session_start();
-            $_SESSION['nome'] = $usuario->name;
-            $_SESSION['email'] = $usuario->email;
-
-            return redirect()->route('app.home');
-        } else {
-            return redirect()->route('site.login', ['erro' => 1]);
+            return redirect()->intended(route('app.home'));
         }
+
+        return redirect()->route('site.login', ['erro' => 1])
+            ->withInput($request->only('usuario'));
     }
 
-    public function sair() {
-        session_destroy();
+    public function sair(Request $request)
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
         return redirect()->route('site.index');
     }
 }
-

@@ -11,7 +11,7 @@
                 <h1 class="text-3xl font-extrabold text-gray-800 dark:text-white">Crie sua Conta</h1>
             </div>
 
-            <form action="{{ route('site.registro') }}" method="post" class="mt-8 space-y-6">
+            <form action="{{ route('site.registro.cadastro') }}" method="post" class="mt-8 space-y-6">
                 @csrf
                 {{-- Campo E-mail --}}
                 <div>

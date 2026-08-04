@@ -13,10 +13,13 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::create([
-            'name' => 'Jorgin',
-            'email' => 'Jorge@contato.com.br',
-            'password' => '1234'
-        ]);
+        // Usuario Publico de Demonstracao
+        User::updateOrCreate(
+            ['email' => 'demo@supergestao.com'],
+            [
+                'name' => 'Visitante Demo',
+                'password' => 'demo1234'
+            ]
+        );
     }
 }

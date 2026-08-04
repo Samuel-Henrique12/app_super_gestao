@@ -12,14 +12,15 @@ class FornecedorController extends Controller
 
         $query = Fornecedor::query();
         if ($pesquisa) {
+            // ilike: Busca Sem Diferenciar Maiusculas no Postgres
             $query->where(function ($q) use ($pesquisa) {
-                $q->where('nome', 'like', '%' . $pesquisa . '%')
-                    ->orWhere('site', 'like', '%' . $pesquisa . '%')
-                    ->orWhere('uf', 'like', '%' . $pesquisa . '%')
-                    ->orWhere('email', 'like', '%' . $pesquisa . '%');
+                $q->where('nome', 'ilike', '%' . $pesquisa . '%')
+                    ->orWhere('site', 'ilike', '%' . $pesquisa . '%')
+                    ->orWhere('uf', 'ilike', '%' . $pesquisa . '%')
+                    ->orWhere('email', 'ilike', '%' . $pesquisa . '%');
             });
         }
-        $fornecedores = $query->paginate(5);
+        $fornecedores = $query->orderBy('id')->paginate(5);
 
         //$fornecedores = Fornecedor::all();
         return view('app.fornecedor', ['titulo' => 'Fornecedores', 'fornecedores' => $fornecedores]);

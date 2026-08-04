@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class AutenticacaoMiddleware
@@ -13,14 +14,12 @@ class AutenticacaoMiddleware
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next, $metodo_autenticacao, $perfil): Response
+    public function handle(Request $request, Closure $next, ?string $metodo_autenticacao = null, ?string $perfil = null): Response
     {
-        session_start();
-
-        if(isset($_SESSION['email']) && $_SESSION['email'] != ''){
+        if (Auth::check()) {
             return $next($request);
-        } else {
-            return redirect()->route('site.login', ['erro' => 2]);
         }
+
+        return redirect()->route('site.login', ['erro' => 2]);
     }
 }

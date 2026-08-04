@@ -11,6 +11,19 @@
                 <h1 class="text-3xl font-extrabold text-gray-800 dark:text-white">Acesse sua Conta</h1>
             </div>
 
+            {{-- Credenciais de Demonstracao Publica --}}
+            <div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/30 border border-blue-300 dark:border-blue-700 rounded-md text-sm">
+                <p class="font-semibold text-blue-900 dark:text-blue-200">Ambiente de demonstração</p>
+                <p class="mt-1 text-blue-800 dark:text-blue-300">
+                    Entre com <span class="font-mono font-semibold">demo@supergestao.com</span>
+                    e senha <span class="font-mono font-semibold">demo1234</span>,
+                    ou crie sua própria conta.
+                </p>
+                <p class="mt-1 text-xs text-blue-700 dark:text-blue-400">
+                    Os dados são de exemplo e podem ser reiniciados a qualquer momento.
+                </p>
+            </div>
+
             @if(session('sucesso'))
                 <div class="mt-6 p-4 bg-green-100 dark:bg-green-900/30 border border-green-400 text-green-700 dark:text-green-300 rounded-md text-sm" role="alert">
                     {{ session('sucesso') }}
@@ -23,7 +36,7 @@
                 </div>
             @endif
 
-            <form action="{{ route('site.login') }}" method="post" class="mt-8 space-y-6">
+            <form action="{{ route('site.login.autenticar') }}" method="post" class="mt-8 space-y-6">
                 @csrf
 
                 {{-- E-mail e Senha --}}

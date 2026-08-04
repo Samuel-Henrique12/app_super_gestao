@@ -1,0 +1,16 @@
+# A CLI da Vercel respeita este arquivo, nao o .gitignore.
+
+.env
+.env.*
+public/hot
+
+node_modules
+storage/logs/*.log
+storage/framework/views/*.php
+storage/framework/sessions/*
+storage/framework/cache/data/*
+
+.git
+.idea
+.vscode
+.fleet
