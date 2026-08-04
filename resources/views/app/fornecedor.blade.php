@@ -56,8 +56,16 @@
                                 {{ $fornecedor->email }}
                             </td>
                             <td class="px-6 py-4 flex justify-center items-center gap-3">
-                                <a href="#" class="font-medium text-blue-600 hover:text-blue-700">Editar</a>
-                                <a href="#" class="font-medium text-red-600 hover:text-red-700">Excluir</a>
+                                <a href="{{ route('app.fornecedor.editar', ['id' => $fornecedor->id]) }}" class="font-medium text-blue-600 hover:text-blue-700">Editar</a>
+                                <form id="form_excluir_{{ $fornecedor->id }}" method="post" action="{{ route('app.fornecedor.excluir', ['id' => $fornecedor->id]) }}">
+                                    @method('DELETE')
+                                    @csrf
+                                    <a href="#"
+                                       onclick="{ document.getElementById('form_excluir_{{ $fornecedor->id }}').submit() }"
+                                       class="font-medium text-red-600 hover:text-red-700">
+                                        Excluir
+                                    </a>
+                                </form>
                             </td>
                         </tr>
                     @empty

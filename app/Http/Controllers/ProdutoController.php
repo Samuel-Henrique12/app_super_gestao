@@ -52,7 +52,7 @@ class ProdutoController extends Controller
         $produto = Produto::find($id);
         $unidades = Unidade::all(); // Precisamos das unidades para o select
 
-        return view('app.editarFornecedor', [
+        return view('app.editarProdutos', [
             'titulo' => 'Editar Produto',
             'produto' => $produto,
             'unidades' => $unidades
