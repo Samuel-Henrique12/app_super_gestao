@@ -77,6 +77,14 @@ php artisan migrate --force --env=neon
 php artisan db:seed --force --env=neon
 ```
 
+> **`SiteContatoSeeder` exige as dependências de dev.** Ele usa `fakerphp/faker`, que é
+> `require-dev`. Se o `vendor/` local tiver sido instalado com `--no-dev`, o seed quebra com
+> `Class "Faker\Factory" not found` — e os três seeders anteriores já terão rodado. Rode
+> `composer install` (sem `--no-dev`) antes, e depois apenas o que faltou:
+> `php artisan db:seed --class=SiteContatoSeeder --force --env=neon`.
+> Não repita o `db:seed` completo: `FornecedorSeeder` e `MotivoContatoSeeder` não são
+> idempotentes e duplicariam os registros.
+
 Três motivos para não usar uma rota de instalação:
 
 1. `SiteContatoSeeder` usa `fakerphp/faker`, que é `require-dev` — e o runtime da Vercel
