@@ -118,11 +118,28 @@ O que cada arquivo faz:
 | `api/index.php` | Entrypoint da função; garante `/tmp/views` |
 | `api/php.ini` | Desliga o `display_errors`, que vem ligado no runtime |
 | `.vercelignore` | Barra `.env*` e `public/hot` (a CLI ignora o `.gitignore`) |
-| `composer.json` → `scripts.vercel` | Única janela do build com PHP: gera `packages.php`, `config.php` e `routes-v7.php` |
+| `composer.json` → `scripts.vercel` | Única janela do build com PHP: gera `packages.php` e `routes-v7.php` |
 
-**`view:cache` fica de fora de propósito.** Num zip de lambda os mtimes são normalizados,
-o Blade considera tudo expirado, tenta recompilar em disco read-only e derruba toda página.
-Por isso `VIEW_COMPILED_PATH=/tmp/views`.
+### Dois caches que NÃO podem rodar no build
+
+**`config:cache` está proibido.** O build da Vercel roda em `/vercel/path0`, o runtime em
+`/var/task/user`. O `config/view.php` define `'paths' => [resource_path('views')]`, que é
+resolvido no momento do `config:cache` e **congelado como caminho absoluto da máquina de build**.
+Em produção o Laravel procura as views em `/vercel/path0/resources/views`, que não existe, e
+toda página que renderiza Blade morre com `View [...] not found` — enquanto redirects e 404
+continuam funcionando, o que torna o sintoma confuso. Não há variável de ambiente que
+sobrescreva `view.paths`. O mesmo vale para os roots de `config/filesystems.php` e
+`config/logging.php`.
+
+O custo de não cachear config é de poucos milissegundos por request. Aceite.
+
+`route:cache` **é seguro**: o cache de rotas guarda nomes de classe e URIs, nenhum caminho de
+arquivo. `package:discover` idem.
+
+**`view:cache` também fica de fora.** Num zip de lambda os mtimes são normalizados, o Blade
+considera tudo expirado, tenta recompilar em disco read-only e derruba toda página.
+Por isso `VIEW_COMPILED_PATH=/tmp/views` — que continua obrigatório, porque sem ele o Blade
+tentaria compilar em `storage/framework/views`, somente-leitura no lambda.
 
 ## 5. Checklist de verificação
 
